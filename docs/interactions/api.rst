@@ -229,6 +229,14 @@ CheckboxGroupComponent
     :members:
     :inherited-members:
 
+ColorPickerComponent
+~~~~~~~~~~~~~~~~~~~~
+
+.. attributetable:: ColorPickerComponent
+
+.. autoclass:: ColorPickerComponent()
+    :members:
+    :inherited-members:
 
 Overflow
 ~~~~~~~~~
@@ -585,6 +593,12 @@ Enumerations
         Represents a checkbox component.
 
         .. versionadded:: 2.7
+    
+    .. attribute:: color_picker
+
+        Represents a color picker component.
+
+        .. versionadded:: 2.8
 
     .. attribute:: overflow_menu
 
@@ -772,6 +786,28 @@ Enumerations
     .. attribute:: url
 
         An alias for :attr:`link`.
+
+.. class:: ThumbnailSize
+ 
+    The thumbnail's size type.
+
+    .. versionadded:: 2.8
+
+    .. attribute:: large_responsive
+
+        A large size that shrinks when the message has less room.
+    .. attribute:: large
+
+        A large size.
+    .. attribute:: medium_responsive
+
+        A medium size that shrinks when the message has less room.
+    .. attribute:: medium
+
+        A medium size.
+    .. attribute:: small
+
+        A small size.
 
 .. _discord_ui_kit:
 
@@ -1066,6 +1102,13 @@ OverflowMenuGroup
 .. attributetable:: discord.ui.OverflowMenuGroup
 
 .. autoclass:: discord.ui.OverflowMenuGroup
+
+ColorPicker
+~~~~~~~~~~~
+
+.. attributetable:: discord.ui.ColorPicker
+
+.. autoclass:: discord.ui.ColorPicker
     :members:
     :inherited-members:
     :exclude-members: callback, interaction_check

@@ -30,13 +30,14 @@ from typing_extensions import NotRequired
 from .emoji import PartialEmoji
 from .channel import ChannelType
 
-ComponentType = Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18, 19, 21, 22, 23, 25, 26]
+ComponentType = Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18, 19, 21, 22, 23, 25, 26, 28]
 ButtonStyle = Literal[1, 2, 3, 4, 5, 6]
 TextStyle = Literal[1, 2]
 DefaultValueType = Literal['user', 'role', 'channel']
 SeparatorSpacing = Literal[1, 2]
 MediaItemLoadingState = Literal[0, 1, 2, 3]
 OverflowMenuActionItemStyle = Literal[1, 2, 3]
+ThumbnailSize = Literal[0, 1, 2, 3, 4]
 
 
 class ComponentBase(TypedDict):
@@ -158,6 +159,7 @@ class ThumbnailComponent(ComponentBase):
     media: UnfurledMediaItem
     description: NotRequired[Optional[str]]
     spoiler: NotRequired[bool]
+    size: NotRequired[ThumbnailSize]
 
 
 class MediaGalleryItem(TypedDict):
@@ -256,6 +258,13 @@ class OverflowMenuActionItem(ComponentBase):
     disabled: NotRequired[bool]
 
 
+class ColorPickerComponent(ComponentBase):
+    type: Literal[28]
+    custom_id: str
+    required: NotRequired[bool]
+    default: NotRequired[int]
+
+
 ActionRowChildComponent = Union[ButtonComponent, SelectMenu, TextInput, OverflowMenuComponent]
 ContainerChildComponent = Union[
     ActionRow,
@@ -273,6 +282,7 @@ LabelChildComponent = Union[
     RadioGroupComponent,
     CheckboxGroupComponent,
     CheckboxComponent,
+    ColorPickerComponent,
 ]
 OverflowMenuGroupChildComponent = Union[OverflowMenuActionItem]
 SectionAccessory = Union[ButtonComponent, ThumbnailComponent, OverflowMenuComponent]
