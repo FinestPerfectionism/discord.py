@@ -36,6 +36,7 @@ from typing import (
 
 from .asset import AssetMixin
 from .enums import (
+    ThumbnailSize,
     try_enum,
     ComponentType,
     ButtonStyle,
@@ -887,6 +888,10 @@ class ThumbnailComponent(Component):
         Whether this thumbnail is flagged as a spoiler.
     id: Optional[:class:`int`]
         The ID of this component.
+    size: :class:`ThumbnailSize`
+        The size of the thumbnail.
+
+        .. versionadded:: 2.8
     """
 
     __slots__ = (
@@ -894,6 +899,7 @@ class ThumbnailComponent(Component):
         'spoiler',
         'description',
         'id',
+        'size',
     )
 
     __repr_info__ = __slots__
@@ -907,6 +913,7 @@ class ThumbnailComponent(Component):
         self.description: Optional[str] = data.get('description')
         self.spoiler: bool = data.get('spoiler', False)
         self.id: Optional[int] = data.get('id')
+        self.size: ThumbnailSize = try_enum(ThumbnailSize, data.get('size', 0))
 
     @property
     def type(self) -> Literal[ComponentType.thumbnail]:
@@ -918,6 +925,7 @@ class ThumbnailComponent(Component):
             'description': self.description,
             'spoiler': self.spoiler,
             'type': self.type.value,
+            'size': self.size.value,
         }
 
         if self.id is not None:
